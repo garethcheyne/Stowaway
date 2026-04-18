@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stowaway.App/Stowaway.App.csproj" />
+    <Project Path="src/Stowaway.Core/Stowaway.Core.csproj" />
+    <Project Path="src/Stowaway.Service/Stowaway.Service.csproj" />
+  </Folder>
+</Solution>

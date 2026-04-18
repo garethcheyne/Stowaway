@@ -1,0 +1,80 @@
+<Page x:Class="Stowaway.App.Views.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Dashboard">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Dashboard" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,16" />
+
+            <!-- Status card -->
+            <ui:Card Padding="20" Margin="0,0,0,16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="Pulse24" FontSize="20" Margin="0,0,8,0" />
+                        <TextBlock Text="Service status" FontSize="16" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock x:Name="StateText" Text="Connecting…" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBlock x:Name="StateDetail" Text="" Opacity="0.75" />
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Last sync" Opacity="0.6" />
+                            <TextBlock x:Name="LastSyncText" Text="—" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Next run" Opacity="0.6" />
+                            <TextBlock x:Name="NextSyncText" Text="—" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="NAS" Opacity="0.6" />
+                            <TextBlock x:Name="NasText" Text="—" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Storage card -->
+            <ui:Card Padding="20" Margin="0,0,0,16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="Storage24" FontSize="20" Margin="0,0,8,0" />
+                        <TextBlock Text="Storage" FontSize="16" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock x:Name="LocalDriveText" Text="Local: —" Margin="0,0,0,4" />
+                    <ProgressBar x:Name="LocalDriveBar" Height="6" Maximum="100" Value="0" Margin="0,0,0,12" />
+                    <TextBlock x:Name="NasDriveText" Text="NAS: —" Margin="0,0,0,4" />
+                    <TextBlock Opacity="0.6" FontSize="12" Text="NAS usage is computed from backup folders." />
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Current progress -->
+            <ui:Card Padding="20" Margin="0,0,0,16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="ArrowSync24" FontSize="20" Margin="0,0,8,0" />
+                        <TextBlock Text="Current sync" FontSize="16" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock x:Name="ProgressFolderText" Text="Idle" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <TextBlock x:Name="ProgressFileText" Opacity="0.75" TextTrimming="CharacterEllipsis" />
+                    <ProgressBar x:Name="ProgressBarBytes" Height="10" Maximum="100" Value="0" Margin="0,8,0,4" />
+                    <TextBlock x:Name="ProgressNumbersText" Opacity="0.6" FontSize="12" />
+                </StackPanel>
+            </ui:Card>
+
+            <!-- Actions -->
+            <StackPanel Orientation="Horizontal">
+                <ui:Button x:Name="SyncNowButton" Appearance="Primary" Icon="{ui:SymbolIcon Play24}"
+                           Content="Sync now" Click="SyncNow_Click" Margin="0,0,8,0" />
+                <ui:Button x:Name="PauseButton" Icon="{ui:SymbolIcon Pause24}"
+                           Content="Pause" Click="Pause_Click" Margin="0,0,8,0" />
+                <ui:Button x:Name="RefreshStorageButton" Icon="{ui:SymbolIcon ArrowClockwise24}"
+                           Content="Refresh storage" Click="RefreshStorage_Click" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

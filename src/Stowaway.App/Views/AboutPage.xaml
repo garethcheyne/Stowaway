@@ -1,0 +1,58 @@
+<Page x:Class="Stowaway.App.Views.AboutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="About">
+    <ui:DynamicScrollViewer x:Name="RootScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24" MaxWidth="900" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
+                <Image Source="pack://application:,,,/Assets/logo.png" Height="72" Margin="0,0,16,0"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Stowaway" FontSize="32" FontWeight="SemiBold" />
+                    <TextBlock x:Name="VersionText" Opacity="0.75" />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <ui:HyperlinkButton Content="github.com/garethcheyne/Stowaway"
+                                            NavigateUri="https://github.com/garethcheyne/Stowaway"
+                                            Icon="{ui:SymbolIcon Link24}" Padding="0" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Opacity="0.8" TextWrapping="Wrap" Margin="0,0,0,20"
+                       Text="Stowaway mirrors your chosen folders to your NAS so you don't lose anything if your local drive dies. It runs as a Windows Service in the background, pauses automatically when you're away from home, and includes an Archive tool that verifies files are safely on the NAS before freeing up local space." />
+
+            <TextBlock Text="What Stowaway excludes" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBlock Opacity="0.8" TextWrapping="Wrap" Margin="0,0,0,12"
+                       Text="Each category below is an independent toggle. They're enabled by default because backing up these paths would waste space and slow syncing to a crawl. You can disable any category per-folder under Folders, or globally under Settings." />
+
+            <ItemsControl x:Name="PresetsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ui:Card Padding="16" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding Reason}" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                <ItemsControl ItemsSource="{Binding Patterns}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#22FFFFFF" CornerRadius="4" Padding="6,2" Margin="0,0,6,6">
+                                                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="12" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ui:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ui:DynamicScrollViewer>
+</Page>

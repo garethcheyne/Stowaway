@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug SyncWorkFoldersTray",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/SyncWorkFoldersTray/bin/Debug/net9.0-windows/SyncWorkFoldersTray.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/SyncWorkFoldersTray",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "justMyCode": true,
+            "enableStepFiltering": true,
+            "logging": {
+                "moduleLoad": false
+            }
+        },
+        {
+            "name": "Debug SyncWorkFolders Console",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/SyncWorkFolders/bin/Debug/net9.0/SyncWorkFolders.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/SyncWorkFolders",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        }
+    ]
+}
